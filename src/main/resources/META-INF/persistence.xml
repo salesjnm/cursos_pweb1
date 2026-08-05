@@ -1,31 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<persistence version="3.0"
-             xmlns="https://jakarta.ee/xml/ns/persistence"
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
 
-    <!-- O nome "cursos_pweb1" será usado no Java para instanciar o EntityManagerFactory -->
     <persistence-unit name="cursos_pweb1" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <properties>
-            <!-- 1. Configurações de Conexão com o PostgreSQL -->
-            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver" />
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/cursos_db" />
-            <property name="jakarta.persistence.jdbc.user" value="postgres" />
-            <property name="jakarta.persistence.jdbc.password" value="admin" />
+            <!-- Configurações do Banco PostgreSQL -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/cursos_pweb1"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="1234"/>
 
-            <!-- 2. Dialeto do Hibernate para traduzir o JPA em SQL do PostgreSQL -->
-            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect" />
-
-            <!-- 3. Geração Automática do Esquema do Banco (DDL) -->
-            <!-- 'update' cria ou atualiza as tabelas automaticamente de acordo com as classes @Entity -->
-            <property name="hibernate.hbm2ddl.auto" value="update" />
-
-            <!-- 4. Mostrar o SQL gerado no console para depuração -->
-            <property name="hibernate.show_sql" value="true" />
-            <property name="hibernate.format_sql" value="true" />
+            <!-- Dialeto e Criação das Tabelas -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>
-
 </persistence>
